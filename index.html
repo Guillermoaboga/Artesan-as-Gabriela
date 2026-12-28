@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artesanías Gabriela | Búhos y creaciones hechas a mano</title>
+    <meta name="description" content="Búhos, nidos y pesebres hechos a mano por encargo en Ibagué. Pide por WhatsApp.">
+    <link rel="icon" href="imagenes/logo.png">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+    <a href="#inicio" class="logo"><img src="imagenes/logo.png" alt=""> Artesanías Gabriela</a>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#encargos">Cómo encargar</a>
+        <a href="#envios">Envíos</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#carrito" class="nav-carrito">Carrito 🛒 <span id="contador">0</span></a>
+    </nav>
+</header>
+
+<main>
+<section id="inicio" class="portada">
+    <div class="portada-texto">
+        <span class="etiqueta">🦉 Hechas a mano</span>
+        <h1>Artesanías Gabriela</h1>
+        <p>Creaciones hechas a mano con amor y dedicación.</p>
+        <div class="acciones">
+            <a href="#catalogo" class="boton">Ver catálogo</a>
+            <a href="#encargos" class="boton boton-claro">Cómo encargar</a>
+        </div>
+    </div>
+    <img src="imagenes/logo.png" alt="Logo de Artesanías Gabriela: un búho con moño rosado" class="logo-portada">
+</section>
+
+<section id="catalogo">
+    <h2>🌷 Nuestro catálogo</h2>
+    <p class="subtitulo">Descubre nuestras hermosas creaciones artesanales. Toca una foto para verla en grande.</p>
+    <div class="filtros" id="filtros">
+        <button class="activo" data-filtro="todos">Todos</button>
+        <button data-filtro="buhos">🦉 Búhos</button>
+        <button data-filtro="troncos">🌳 Troncos y nidos</button>
+        <button data-filtro="navidad">🎄 Navidad</button>
+    </div>
+    <div id="productos"></div>
+</section>
+
+<section id="encargos">
+    <h2>🌸 Cómo encargar</h2>
+    <ol class="pasos">
+        <li><strong>Elige</strong><span>Agrega al carrito lo que te guste y escribe las medidas que desees.</span></li>
+        <li><strong>Envía tu pedido</strong><span>Se abre WhatsApp con el mensaje listo.</span></li>
+        <li><strong>Paga</strong><span>Con Nequi, Bancolombia o efectivo.</span></li>
+        <li><strong>Recibe</strong><span>Recoge en casa o te lo enviamos.</span></li>
+    </ol>
+    <div class="aviso-encargo">
+        <h3>Productos por encargo</h3>
+        <p>Nuestras artesanías son elaboradas a mano. Puedes solicitar las medidas que desees para personalizar tu producto.</p>
+        <p>💕 Los productos que aparecen en pareja o en grupo tienen un precio individual.</p>
+    </div>
+</section>
+
+<section id="carrito">
+    <h2>🛒 Tu carrito</h2>
+    <div id="listaCarrito"></div>
+
+    <form id="datosPedido" hidden>
+        <label for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" autocomplete="name" required>
+
+        <fieldset>
+            <legend>¿Cómo quieres recibirlo?</legend>
+            <label><input type="radio" name="entrega" value="recoger" checked> 🏠 Lo recojo (sin costo)</label>
+            <label><input type="radio" name="entrega" value="envio"> 🚚 Envío (costo adicional)</label>
+        </fieldset>
+
+        <div id="campoDireccion" hidden>
+            <label for="direccion">Dirección y ciudad de envío</label>
+            <input type="text" id="direccion" autocomplete="street-address">
+        </div>
+
+        <button type="submit">Enviar pedido por WhatsApp</button>
+    </form>
+</section>
+
+<section id="envios">
+    <h2>📦 Información de envíos</h2>
+    <div class="envios-tarjetas">
+        <div>
+            <h3>🚚 Envío a domicilio</h3>
+            <p>Los envíos tienen un costo adicional, que se paga al momento de recibir el pedido.</p>
+        </div>
+        <div>
+            <h3>🏠 Recoger en casa</h3>
+            <p>Sin costo de envío.<br><strong>Cantabria Manzana 12 casa 3</strong><br>Ibagué, Tolima</p>
+            <a class="boton boton-claro" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/search/?api=1&query=Cantabria+Manzana+12+casa+3+Ibagu%C3%A9+Tolima">📍 Ver en el mapa</a>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer id="contacto">
+    <h2>🌸 Artesanías Gabriela</h2>
+    <p>Arte hecho a mano con amor.</p>
+    <p>📍 Cantabria Manzana 12 casa 3, Ibagué, Tolima, Colombia</p>
+    <p>📱 +57 302 846 7577</p>
+    <p>💳 Métodos de pago: Nequi, Bancolombia y efectivo</p>
+    <a class="boton" href="https://wa.me/573028467577" target="_blank" rel="noopener">Contáctanos por WhatsApp</a>
+</footer>
+
+<a class="flotante" href="https://wa.me/573028467577?text=%C2%A1Hola!%20Quiero%20informaci%C3%B3n%20sobre%20sus%20artesan%C3%ADas." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">💬</a>
+<div id="aviso" role="status"></div>
+<dialog id="visor">
+    <button id="cerrarVisor" aria-label="Cerrar">✕</button>
+    <img id="fotoVisor" src="" alt="">
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
